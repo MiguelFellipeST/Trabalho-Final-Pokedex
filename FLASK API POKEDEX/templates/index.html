@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex PC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=3">
+</head>
+<body>
+
+    <div class="pokedex-container">
+        <header>
+            <h1>POKEDEX</h1>
+        </header>
+
+        <div class="marquee-container">
+            <div class="marquee-text">
+                 SISTEMA ONLINE | IDs DISPONÍVEIS: KANTO (1-18), JOHTO (152-166), HOENN (252-265), SINNOH (387-398) 
+            </div>
+        </div>
+
+        <form action="/" class="search-form">
+            <input type="number" name="pokemon_num" placeholder="Nº..." required autofocus>
+            <button type="submit">GO</button>
+        </form>
+
+        {% if pokemon %}
+        <div class="pokemon-display horizontal-layout">
+            
+            <div class="left-panel">
+                <div class="data-list">
+                    <div class="data-item"><span class="label">NOME:</span> <span>{{ pokemon.nome }}</span></div>
+                    <div class="data-item"><span class="label">NUMERO:</span> <span>#{{ pokemon.numero }}</span></div>
+                    <div class="data-item"><span class="label">TIPO(S):</span> <span>{{ pokemon.tipos }}</span></div>
+                    <div class="data-item"><span class="label">REGIAO:</span> <span>{{ pokemon.regiao }}</span></div>
+                    <div class="data-item"><span class="label">JOGO:</span> <span>{{ pokemon.jogo }}</span></div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="pokeball-bg"></div>
+                <img src="{{ url_for('static', filename='images/' ~ pokemon.numero ~ '.png') }}" 
+                     alt="{{ pokemon.nome }}" 
+                     class="pokemon-img">
+            </div>
+
+        </div>
+        {% else %}
+            <div class="pokemon-display" style="justify-content: center; align-items: center; min-height: 250px;">
+                <p style="text-align: center; color: #888; font-size: 3rem;">
+                    AGUARDANDO DADOS...<br><br>DIGITE UM ID
+                </p>
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

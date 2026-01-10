@@ -1,0 +1,186 @@
+@font-face {
+    font-family: 'ArcadeGame';
+    src: url('../fonts/ARCADE_N.TTF') format('truetype');
+}
+
+:root {
+    --pokedex-color: #A388EE;
+    --screen-bg: #3c3c3c;
+    --text-color: #fff;
+    --accent: #FFCB05;
+}
+
+body {
+    background-color: var(--pokedex-color);
+    font-family: 'ArcadeGame', monospace;
+    margin: 0;
+    overflow: hidden; 
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pokedex-container {
+    width: 100%;
+    height: 100%;
+    
+    background: url('../images/planodefundo.jpg') no-repeat center center; 
+    background-size: cover; 
+    
+    border: 8px solid #4b0082;
+    box-sizing: border-box;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative; 
+}
+
+header h1 {
+    color: var(--accent);
+    text-shadow: 4px 4px 0px #000; 
+    text-align: center;
+    font-size: 2rem;
+    margin: 10px 0 20px 0;
+    letter-spacing: 2px;
+}
+
+.marquee-container {
+    background: #222;
+    color: #0f0;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 2rem; 
+    border: 2px inset #555;
+    white-space: nowrap;
+    overflow: hidden;
+    font-family: monospace;
+}
+
+.marquee-text {
+    display: inline-block;
+    animation: scrollText 15s linear infinite;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    justify-content: center;
+    width: 100%;
+}
+
+input[type="number"] {
+    font-family: 'ArcadeGame', monospace;
+    padding: 15px;
+    border: 4px solid #000;
+    flex: 1;
+    outline: none;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.9); 
+}
+
+button {
+    font-family: 'ArcadeGame', monospace;
+    background: var(--accent);
+    border: 4px solid #000;
+    color: #000;
+    cursor: pointer;
+    padding: 10px 25px;
+    font-size: 1rem;
+}
+
+
+.pokemon-display {
+    
+    background: rgba(60, 60, 60, 0.7); 
+    backdrop-filter: blur(10px); 
+    border: 6px solid #fff;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.6);
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    align-items: center;
+    overflow: visible;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    z-index: 1;
+}
+
+.left-panel {
+    flex: 1;
+    z-index: 2;
+}
+
+.data-list {
+    width: 100%;
+    font-size: 2rem; 
+    line-height: 2.2;
+    text-align: left;
+    background: rgba(0,0,0,0.4); 
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid #555;
+    box-sizing: border-box;
+    color: #eee;
+}
+
+.data-item {
+    margin-bottom: 5px;
+    border-bottom: 1px dashed #555;
+    padding-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.right-panel {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.pokeball-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, #ffffff 20%, #4b0082 21%, #4b0082 25%, transparent 26%);
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.pokemon-img {
+    width: 320px;
+    height: auto;
+    object-fit: contain;
+    z-index: 10;
+    filter: drop-shadow(0 25px 20px rgba(0,0,0,0.5));
+    animation: float 3s ease-in-out infinite;
+    margin-top: -60px; 
+    opacity: 0; 
+    transition: transform 0.1s ease-out, opacity 0.8s ease-in-out;
+    will-change: transform, opacity;
+}
+
+.pokemon-img.loaded {
+    opacity: 1; 
+}
+
+.label { color: var(--accent); }
+
+@keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+@keyframes float { 
+    0%, 100% { transform: translateY(0) scale(1.15); } 
+    50% { transform: translateY(-10px) scale(1.15); } 
+}
