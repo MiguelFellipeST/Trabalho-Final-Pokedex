@@ -1,5 +1,11 @@
 # Pokédex - Trabalho III - Banco de dados I
 
+> 🇺🇸 **English summary**
+>
+> **Pokédex** is a desktop app that works as a Pokémon catalog on top of a relational database, built for the Database Systems I course. It uses JOIN queries across normalized tables of Pokémon, types, regions and games, shown in a holographic interface with a 3D tilt effect and scan sounds. Front-end design by Miguel Teixeira.
+>
+> **Tech:** Python · Flask · PyWebView · MySQL · HTML / CSS / JavaScript · Pygame (sound)
+
 ## Descrição do Projeto
 Este documento apresenta o Trabalho Final da disciplina de Banco de Dados I, feito por Miguel Fellipe de Souza Teixeira, desenvolvido como parte do curso de Engenharia de Computação do Instituto Federal de Minas Gerais de Bambuí (IFMG-Bambuí).
 
